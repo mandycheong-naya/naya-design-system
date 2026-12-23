@@ -21,3 +21,7 @@
 .naya-iconbtn{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;border-radius:50%;background:none;color:inherit;transition:background var(--naya-motion-fast)}
 .naya-iconbtn:hover{background:var(--naya-color-panel)}
 .naya-iconbtn__dot{position:absolute;top:10px;right:11px;width:10px;height:10px;border-radius:50%;background:var(--naya-color-brand-green);border:2px solid var(--naya-color-primary)}
+/* Loading: set aria-busy="true" on the button and put a spinner before the text. */
+.naya-btn[aria-busy=true]{opacity:.7;cursor:progress;pointer-events:none}
+.naya-spinner{animation:naya-spin 1s linear infinite}
+@keyframes naya-spin{to{transform:rotate(360deg)}}

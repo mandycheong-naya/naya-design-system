@@ -17,14 +17,20 @@ Paths are relative to this skill's folder.
 - `assets/shadcn-theme.css`: maps the tokens to the variable names of Tailwind and shadcn/ui projects.
 - `assets/naya-logo.png`: the logo. Keep its colours, and put it on white or a white chip.
 - `references/components.md`: a copy-ready example of each component. Read it before writing any markup.
+- `references/patterns.md`: whole-screen layouts to start from (main tab, detail, form, settings, empty, end of a flow).
 - `references/foundations.md`: colour, type, spacing and layout rules, and known differences between the two apps. Read it when you design a new screen or review one.
 - `references/screens/`: real screens. Open the closest one or two before you design.
   - `ph-home.png`: header, summary card, steps, quick actions, list
   - `ind-money.png`: summary card, feature card, section headers
-  - `ph-salary.png`, `ph-shield.png`: number-heavy and long detail screens
+  - `ph-salary.png`: a detail screen with a ring, a slider and many numbers
+  - `ph-shield.png`: a long detail screen
   - `ph-account.png`: profile and grouped settings
-  - `ind-form.png`, `ph-sign-up.png`, `ph-verify.png`: forms
-  - `ind-notifications.png`, `ind-consent.png`, `ind-empty-state.png`: feed, consent, empty state
+  - `ind-form.png`: a form with locked fields
+  - `ph-sign-up.png`: the first step of a form
+  - `ph-verify.png`: a form step with an upload
+  - `ind-notifications.png`: a feed with filter chips
+  - `ind-consent.png`: consent with a checkbox
+  - `ind-empty-state.png`: a screen with nothing in it yet
 
 ## Steps
 

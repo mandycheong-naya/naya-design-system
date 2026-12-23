@@ -8,7 +8,7 @@ One shared look for the NAYA worker apps. The Indonesia (IND) and Philippines (P
 | Design tokens | `tokens/tokens.json` | Colours, type, spacing, corners, shadows |
 | UI components | `components/`, ready to use in `dist/` | Developers and prototype builders |
 | Icons and logo | `icons/`, `brand/` | Everyone |
-| Component gallery | `docs/gallery.html` | See everything: download the repository and open the file in a browser |
+| Showcase website | Built from `showcase/` and the files above ([about it](docs/showcase.md)) | Everyone: see and try everything in a browser |
 | Visual references | `plugins/naya-design/skills/naya-design/references/screens/` | Real IND and PH screens |
 
 It covers the look only. Features, rules, currencies and wording stay in each country's own app.
@@ -59,7 +59,7 @@ Load the fonts in every project:
 ### In a project with npm
 
 ```
-npm install "git+ssh://git@github.com/mandycheong-naya/naya-design-system.git#v1.0.0"
+npm install "git+ssh://git@github.com/mandycheong-naya/naya-design-system.git#v1.1.0"
 ```
 
 ```js
