@@ -59,7 +59,7 @@ Load the fonts in every project:
 ### In a project with npm
 
 ```
-npm install "git+ssh://git@github.com/mandycheong-naya/naya-design-system.git#v1.1.0"
+npm install "git+ssh://git@github.com/mandycheong-naya/naya-design-system.git#v1.1.1"
 ```
 
 ```js

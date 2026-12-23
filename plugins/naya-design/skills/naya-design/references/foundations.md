@@ -35,6 +35,7 @@ Titles use slightly tight letter spacing (-0.025em). Capital labels use wide spa
 - Design at 390 px wide. Content sits 16 px from each side.
 - 20 px between sections, 8 px between stacked buttons, 12 px between an icon and its text.
 - Main tabs: blue app header, content, bottom navigation. Other screens: white top bar with a back button.
+- The phone's status bar (time and battery) continues the header: one gradient behind both on a main tab, white above a white top bar. Never a separate shade.
 - Order on a main tab: the one thing the person needs now, then shortcuts, then lists.
 
 ## Shape and depth

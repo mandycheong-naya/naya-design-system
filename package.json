@@ -1,6 +1,6 @@
 {
   "name": "@naya/design-system",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Shared NAYA design tokens, UI components and Claude Design Skill",
   "private": true,
   "type": "module",

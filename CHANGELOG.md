@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- PH app screens retaken: the phone's status bar and the header are now one continuous blue. They are also sharper, and shown without the demo's phone frame, like the IND screens.
+- New layout rule: the status bar always continues the colour of the header or top bar below it.
+
 ## 1.1.0
 
 - Showcase website, built from this repository: foundations, live components, playground, states, mobile patterns, app screens, install steps and this changelog. It replaces the component gallery file.
