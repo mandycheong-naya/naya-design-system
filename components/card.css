@@ -1,0 +1,23 @@
+.naya-card{position:relative;padding:var(--naya-space-4);border-radius:var(--naya-radius-card);background:var(--naya-color-card);box-shadow:var(--naya-shadow-card),0 0 0 1px rgba(0,0,0,.04)}
+.naya-card--roomy{padding:var(--naya-space-5)}
+.naya-card--list{padding-block:4px}
+.naya-card--feature{background:var(--naya-gradient-soft)}
+.naya-card__title{font-size:var(--naya-text-input);font-weight:600;line-height:1.35}
+.naya-card__text{margin-top:4px;color:var(--naya-color-muted);font-size:var(--naya-text-small)}
+.naya-card__actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.naya-card__row{display:flex;align-items:center;gap:12px}
+.naya-card__row>.naya-card__main{flex:1;min-width:0}
+/* Summary card: blue top with one main number, white details below */
+.naya-summary{overflow:hidden;border-radius:var(--naya-radius-card);background:var(--naya-color-card);box-shadow:var(--naya-shadow-card),0 0 0 1px rgba(0,0,0,.04)}
+.naya-summary__top{padding:var(--naya-space-5);background:var(--naya-gradient-brand);color:var(--naya-color-on-primary)}
+.naya-summary__top .naya-overline{opacity:.85}
+.naya-summary__top .naya-amount{margin-top:4px}
+.naya-summary__note{margin-top:4px;font-size:var(--naya-text-small);opacity:.9}
+.naya-summary__details{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.naya-summary__details>*{padding:14px 20px;font-size:var(--naya-text-small);color:var(--naya-color-muted)}
+.naya-summary__details>*+*{border-left:1px solid var(--naya-color-border)}
+.naya-summary__details b{display:block;color:var(--naya-color-ink);font-size:var(--naya-text-input);font-weight:600}
+.naya-summary__action{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;background:var(--naya-color-primary-soft);color:var(--naya-color-primary);font-size:var(--naya-text-body);font-weight:600;text-decoration:none}
+.naya-summary__action:hover{background:var(--naya-color-primary-soft-hover)}
+.naya .naya-summary__action:focus-visible{outline-offset:-3px}
+.naya-summary__action .naya-icon{width:16px;height:16px}

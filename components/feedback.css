@@ -1,0 +1,26 @@
+.naya-notice{padding:10px 12px;border-radius:var(--naya-radius-sm);background:var(--naya-color-primary-soft);font-size:var(--naya-text-small)}
+.naya-notice--success{background:var(--naya-color-success-soft)}
+.naya-notice--warning{background:var(--naya-color-warning-soft)}
+.naya-notice--danger{background:var(--naya-color-danger-soft)}
+.naya-empty{padding:24px 8px;text-align:center}
+.naya-empty .naya-tile{width:56px;height:56px;margin:0 auto}
+.naya-empty .naya-tile .naya-icon{width:28px;height:28px}
+.naya-empty__title{margin-top:12px;font-size:16px;font-weight:700}
+.naya-empty__text{margin-top:6px;color:var(--naya-color-muted)}
+.naya-empty .naya-btn{margin-top:16px}
+.naya-result{display:grid;place-items:center;width:104px;height:104px;margin:24px auto;border-radius:50%;background:var(--naya-gradient-brand);color:#fff;box-shadow:0 0 0 12px var(--naya-color-primary-soft),0 0 0 24px rgba(229,240,255,.5)}
+.naya-result .naya-icon{width:46px;height:46px}
+.naya-choice{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--naya-color-border);border-radius:var(--naya-radius-md);background:var(--naya-color-card);cursor:pointer}
+.naya-choice input{appearance:none;width:20px;height:20px;margin:0;flex:none;border:2px solid var(--naya-color-border);border-radius:50%}
+.naya-choice input:checked{border:6px solid var(--naya-color-primary)}
+.naya-choice:has(input:checked){border-color:var(--naya-color-primary);background:#f4f8ff}
+.naya-upload{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border:1.5px dashed var(--naya-color-input-border);border-radius:var(--naya-radius-md);background:var(--naya-color-card);cursor:pointer}
+.naya-upload:hover,.naya-upload:focus-within{border-color:var(--naya-color-primary)}
+.naya-upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.naya-upload[data-state=done]{border-style:solid;border-color:rgba(22,128,73,.35);background:var(--naya-color-success-soft)}
+.naya-upload[data-state=done] .naya-tile{background:var(--naya-color-success);color:#fff}
+/* Use on a native <dialog>; open it with showModal(). */
+.naya-dialog{width:min(358px,calc(100vw - 32px));padding:var(--naya-space-5);border:0;border-radius:var(--naya-radius-card);background:var(--naya-color-card);color:var(--naya-color-ink);box-shadow:var(--naya-shadow-pop)}
+.naya-dialog::backdrop{background:rgba(13,27,42,.55)}
+.naya-dialog--sheet{width:100%;max-width:390px;max-height:85vh;margin:auto auto 0;border-radius:var(--naya-radius-xl) var(--naya-radius-xl) 0 0}
+.naya-dialog__title{font-size:18px;font-weight:600}

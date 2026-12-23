@@ -1,0 +1,21 @@
+/* Set --value from 0 to 100. */
+.naya-progress{height:8px;overflow:hidden;border-radius:var(--naya-radius-full);background:var(--naya-color-track)}
+.naya-progress::before{content:"";display:block;width:calc(var(--value,0)*1%);height:100%;border-radius:inherit;background:var(--naya-color-brand-green)}
+.naya-ring{display:grid;place-items:center;width:78px;height:78px;flex:none;border-radius:50%;background:conic-gradient(var(--naya-color-primary) calc(var(--value,0)*1%),var(--naya-color-track) 0)}
+.naya-ring__inner{display:grid;place-content:center;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:50%;background:var(--naya-color-card);color:var(--naya-color-muted);font-size:10px;font-weight:500;line-height:1.2;text-align:center}
+.naya-ring__inner b{display:block;color:var(--naya-color-ink);font:700 22px/1 var(--naya-font-display)}
+/* Milestones: data-state="done" | "current" | nothing */
+.naya-steps{display:flex;margin:0;padding:0;list-style:none}
+.naya-steps__item{position:relative;display:flex;flex:1;flex-direction:column;align-items:center;gap:6px;color:var(--naya-color-muted);font-size:var(--naya-text-micro);font-weight:600;text-align:center}
+.naya-steps__item+.naya-steps__item::before{content:"";position:absolute;top:10px;right:50%;width:100%;height:2px;background:var(--naya-color-border)}
+.naya-steps__dot{position:relative;z-index:1;display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--naya-color-border);border-radius:50%;background:var(--naya-color-card)}
+.naya-steps__dot .naya-icon{width:12px;height:12px;stroke-width:3}
+.naya-steps__item[data-state=done]{color:var(--naya-color-success)}
+.naya-steps__item[data-state=done] .naya-steps__dot{border-color:var(--naya-color-success);background:var(--naya-color-success);color:#fff}
+.naya-steps__item[data-state=done]+.naya-steps__item::before{background:var(--naya-color-success)}
+.naya-steps__item[data-state=current]{color:var(--naya-color-primary)}
+.naya-steps__item[data-state=current] .naya-steps__dot{border-color:var(--naya-color-primary);background:var(--naya-color-primary);box-shadow:0 0 0 4px var(--naya-color-primary-soft)}
+/* Form progress: one bar per step */
+.naya-stepbar{display:flex;gap:6px}
+.naya-stepbar i{flex:1;height:4px;border-radius:var(--naya-radius-full);background:var(--naya-color-border)}
+.naya-stepbar i[data-state=done]{background:var(--naya-gradient-brand)}

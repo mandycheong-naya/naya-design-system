@@ -1,0 +1,16 @@
+/* Put .naya on the element that wraps the screen (or on <body>). */
+.naya{color-scheme:light;color:var(--naya-color-ink);background:var(--naya-color-surface);font:400 var(--naya-text-body)/1.45 var(--naya-font-body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.naya,.naya *,.naya *::before,.naya *::after{box-sizing:border-box}
+.naya :where(h1,h2,h3,h4,p){margin:0}
+.naya :where(button,input,select,textarea){font:inherit;color:inherit}
+.naya :where(button){cursor:pointer}
+.naya :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--naya-color-primary);outline-offset:3px}
+.naya-icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.naya-page{display:flex;flex-direction:column;gap:var(--naya-space-5);padding:var(--naya-space-4)}
+.naya-title{font-size:var(--naya-text-title);font-weight:700;letter-spacing:-.025em;line-height:1.25}
+.naya-subtitle{margin-top:4px;color:var(--naya-color-muted)}
+.naya-overline{font-size:var(--naya-text-micro);letter-spacing:.05em;text-transform:uppercase}
+.naya-muted{color:var(--naya-color-muted)}
+.naya-small{font-size:var(--naya-text-small)}
+.naya-amount{font:700 var(--naya-text-amount)/1.2 var(--naya-font-display);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.naya *,.naya *::before,.naya *::after{transition:none!important;animation:none!important}}

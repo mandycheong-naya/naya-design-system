@@ -1,0 +1,12 @@
+{
+  "name": "naya-design-system",
+  "description": "Shared NAYA design system for the Indonesia and Philippines teams",
+  "owner": { "name": "NAYA" },
+  "plugins": [
+    {
+      "name": "naya-design",
+      "source": "./plugins/naya-design",
+      "description": "NAYA Design Skill: tokens, components and visual references for the worker apps"
+    }
+  ]
+}
