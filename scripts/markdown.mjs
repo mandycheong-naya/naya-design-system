@@ -25,7 +25,9 @@ export function markdown(text, link = (href) => href) {
   let i = 0;
   const list = (depth) => {
     const tag = /^\s*\d/.test(lines[i]) ? 'ol' : 'ul';
-    let out = `<${tag}>`;
+    // A list goes on counting after a code block.
+    const first = Number(lines[i].match(/^\s*(\d+)/)?.[1] ?? 1);
+    let out = first > 1 ? `<ol start="${first}">` : `<${tag}>`;
     while (isItem(lines[i]) && indent(lines[i]) >= depth) {
       out += `<li>${inline(lines[i++].replace(/^\s*([-*]|\d+\.) /, ''))}`;
       if (isItem(lines[i]) && indent(lines[i]) > depth) out += list(indent(lines[i]));

@@ -61,7 +61,7 @@ export function showcase({ tokens, componentsCss, nayaCss, icons, sprite, versio
   const link = (href) => {
     if (/^https?:|^#/.test(href)) return href;
     const [path] = href.replace(/^(\.\.\/|\.\/)+/, '').split('#');
-    const pages = { 'docs/updates.md': '#updates', 'plugins/naya-design/skills/naya-design/references/components.md': '#components', 'docs/showcase.md': '#hosting', 'README.md': '#design-skill', 'CONTRIBUTING.md': '#contribute' };
+    const pages = { 'docs/quick-start.md': '#quick-start', 'docs/developer-guide.md': '#developer-guide', 'docs/maintenance-guide.md': '#maintenance-guide', 'CHANGELOG.md': '#changelog', 'plugins/naya-design/skills/naya-design/references/components.md': '#components' };
     return pages[path] ?? `${REPO}/blob/main/${path}`;
   };
   const md = (text) => `<div class="prose">${markdown(text, link)}</div>`;
@@ -174,29 +174,31 @@ export function showcase({ tokens, componentsCss, nayaCss, icons, sprite, versio
     <div class="naya-tabs naya-tabs--inline" id="screen-filter" role="group" aria-label="Country">${['All', ...countries].map((c, i) => `<button class="naya-tabs__item" aria-pressed="${!i}" data-country="${c}">${c}</button>`).join('')}</div>
     <div class="shots">${shots.map((s) => `<button class="shot" data-country="${s.country}" data-src="screens/${s.file}" data-title="${s.country}, ${esc(s.name)}"><span class="shot__image"><img src="screens/${s.file}" alt="${s.country} ${esc(s.name)} screen" loading="lazy"></span><b>${esc(s.name)}</b><span class="naya-pill naya-pill--info">${s.country}</span><small>${esc(s.caption)}</small></button>`).join('')}</div>`, shots.map((s) => `${s.country} ${s.name}`).join(' ') + ' indonesia philippines');
 
-  // Use it
-  page('Use it', 'Install the skill', 'design-skill', 'graduation-cap', 'The Design Skill teaches Claude and Codex the NAYA look, so anyone can design or build a screen that fits.',
-    `${md(section(docs.readme, 'Use the Design Skill').replace(/^### /gm, '## '))}<h2>What the skill tells them to do</h2>${md(section(docs.skill, 'Steps'))}<h2>Checklist for every screen</h2>${md(section(docs.skill, 'Checklist'))}`, 'claude codex chatgpt openai plugin marketplace install skill');
-  page('Use it', 'Use in code', 'use-in-code', 'file-text', '', md(section(docs.readme, 'Use the components').replace(/^### /gm, '## ')), 'npm react tailwind shadcn html css developer');
-  page('Use it', 'Get updates', 'updates', 'refresh-cw', '', md(docs.updates.replace(/^# .+$/m, '')), 'marketplace sync automatic');
-  page('Use it', 'Improve it', 'contribute', 'plus', '', md(docs.contributing.replace(/^# .+$/m, '')), 'contribute change version');
+  // Guides, straight from docs/
+  const guide = (text) => {
+    const body = text.replace(/^# .+\n+/, '');
+    const [lead] = body.split('\n', 1);
+    return [lead.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'), md(body.slice(lead.length))];
+  };
+  page('Guides', 'Quick start', 'quick-start', 'graduation-cap', ...guide(docs.quickStart), 'install claude pro team code codex chatgpt plugin marketplace skill update sync');
+  page('Guides', 'Developer guide', 'developer-guide', 'file-text', ...guide(docs.developer), 'npm react tailwind shadcn html css terminal command install use in code');
+  page('Guides', 'Maintenance guide', 'maintenance-guide', 'refresh-cw', ...guide(docs.maintenance), 'contribute change version admin team organisation hosting cloudflare private public');
   page('Releases', 'Version and changelog', 'changelog', 'clock', '', `
     <section class="naya-summary version"><div class="naya-summary__top"><div class="naya-overline">Current version</div><div class="naya-amount">${version}</div>${commit ? `<p class="naya-summary__note">Built from change ${esc(commit.hash)} of ${esc(commit.date)}</p>` : ''}</div></section>
     ${md(docs.changelog.replace(/^# .+$/m, ''))}<p><a class="naya-btn naya-btn--secondary" href="${REPO}">Open the repository</a></p>`, 'release history');
-  page('Releases', 'About this website', 'hosting', 'globe', '', md(docs.showcase.replace(/^# .+$/m, '')), 'hosting deploy access cloudflare');
 
   // Overview is written last because it counts the rest, and shown first.
   const main = patterns[0].examples[0].html;
   pages.unshift({ group: '', name: 'Overview', id: 'overview', iconName: 'house', keywords: 'home start', body: `
     <div class="intro"><div class="intro__text"><h1 tabindex="-1">NAYA Design System</h1><p>One look for the Indonesia and Philippines worker apps. See every colour, component and screen, try them live, and copy what you need.</p>
-      <div class="intro__actions"><a class="naya-btn naya-btn--lg naya-btn--secondary" href="#components">See the components</a><a class="intro__link" href="#design-skill">Install the Design Skill</a></div></div>
+      <div class="intro__actions"><a class="naya-btn naya-btn--lg naya-btn--secondary" href="#quick-start">Install the Design Skill</a><a class="intro__link" href="#components">See the components</a></div></div>
       <div class="intro__phone">${phone(main)}</div></div>
     <div class="body"><div class="facts">${[[components.length, 'components', 'components'], [Object.keys(tokens.color).length, 'colours', 'colours'], [icons.length, 'icons', 'icons'], [patterns.length, 'mobile patterns', 'patterns'], [shots.length, 'app screens', 'screens']].map(([n, t, h]) => `<a href="#${h}"><b>${n}</b>${t}</a>`).join('')}</div>
     <h2>Where to start</h2><div class="grid starts">${[
+      ['graduation-cap', 'Design with Claude or Codex', 'Install the skill once and ask for a NAYA screen.', 'quick-start'],
       ['camera', 'See how the apps look', 'Real IND and PH screens, side by side.', 'screens'],
-      ['graduation-cap', 'Design with Claude or Codex', 'Install the skill once and ask for a NAYA screen.', 'design-skill'],
       ['sliders-horizontal', 'Try a component', 'Change its settings and copy the code.', 'playground'],
-      ['file-text', 'Build with it', 'Add the tokens and components to an app.', 'use-in-code'],
+      ['file-text', 'Build with it', 'Add the tokens and components to an app.', 'developer-guide'],
     ].map(([g, t, d, h]) => `<a class="naya-card naya-card--roomy start" href="#${h}"><span class="naya-tile">${icon(g)}</span><b class="naya-card__title">${t}</b><p class="naya-card__text">${d}</p></a>`).join('')}</div>
     <h2>New in ${version}</h2>${md(section(docs.changelog, version))}<p><a class="naya-link" href="#changelog">See all changes</a></p></div>` });
 
@@ -204,7 +206,7 @@ export function showcase({ tokens, componentsCss, nayaCss, icons, sprite, versio
   const twice = ids.filter((x, i) => ids.indexOf(x) !== i);
   if (twice.length) throw new Error(`Two showcase pages have the same address: ${twice.join(', ')}`);
 
-  const groups = ['', 'Foundations', 'Components', ...categories, 'Mobile', 'Use it', 'Releases'];
+  const groups = ['', 'Guides', 'Foundations', 'Components', ...categories, 'Mobile', 'Releases'];
   const nav = groups.map((g) => `<div class="menu__group">${g ? `<h2>${esc(g)}</h2>` : ''}${pages.filter((p) => p.group === g)
     .map((p) => `<a href="#${p.id}" data-find="${esc(`${p.name} ${g} ${p.keywords}`.toLowerCase())}">${esc(p.name)}</a>`).join('')}</div>`).join('');
   const views = pages.map((p) => `<article class="view${p.id === 'overview' ? ' view--overview' : ''}" data-view="${p.id}" data-title="${esc(p.name)}"${p.id === 'overview' ? '' : ' hidden'}>${p.id === 'overview' ? p.body : `<header class="head"><h1 tabindex="-1">${esc(p.name)}</h1>${p.lead ? `<p>${esc(p.lead)}</p>` : ''}</header><div class="body">${p.body}</div>`}</article>`).join('\n');

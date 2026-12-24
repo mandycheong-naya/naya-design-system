@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- Simpler install: one short set of steps covers Claude Pro, Claude Team and Claude Code, and one covers Codex. No commands, ZIP file or GitHub account.
+- Three separate guides: Quick Start, Developer and Maintenance. They replace the long README, `docs/updates.md`, `docs/showcase.md` and `CONTRIBUTING.md`, and are all in the showcase.
+- The npm command no longer needs a release on GitHub. The old one pointed to a release that didn't exist.
+
 ## 1.4.1
 
 - The PH Worker App prototype now uses the same font and colours as 1.4.0, so the list of differences names only IND.

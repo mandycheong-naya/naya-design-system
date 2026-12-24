@@ -114,8 +114,8 @@ const site = showcase({
   siteCss: read('showcase/showcase.css'),
   siteJs: read('showcase/showcase.js'),
   docs: {
-    components: read(`${skill}/references/components.md`), patterns: read(`${skill}/references/patterns.md`), updates: read('docs/updates.md'), showcase: read('docs/showcase.md'),
-    readme: read('README.md'), contributing: read('CONTRIBUTING.md'), changelog: read('CHANGELOG.md'),
+    components: read(`${skill}/references/components.md`), patterns: read(`${skill}/references/patterns.md`), quickStart: read('docs/quick-start.md'), developer: read('docs/developer-guide.md'), maintenance: read('docs/maintenance-guide.md'),
+    changelog: read('CHANGELOG.md'),
     skill: read(`${skill}/SKILL.md`), foundations: read(`${skill}/references/foundations.md`),
   },
 });
