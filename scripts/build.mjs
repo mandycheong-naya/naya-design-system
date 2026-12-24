@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { showcase } from './showcase.mjs';
+import { parseExamples, showcase } from './showcase.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -92,7 +92,7 @@ const known = new Set([...componentsCss.matchAll(/\.(naya[\w-]*)/g)].map((m) => 
 const knownVars = new Set([...tokensCss.matchAll(/(--naya-[\w-]+):/g)].map((m) => m[1]));
 const unknown = [];
 for (const m of componentsCss.matchAll(/var\((--naya-[\w-]+)/g)) if (!knownVars.has(m[1])) unknown.push(m[1]);
-for (const f of [`${skill}/references/components.md`, `${skill}/references/patterns.md`]) {
+for (const f of [`${skill}/references/components.md`, `${skill}/references/patterns.md`, `${skill}/references/principles.md`]) {
   const text = read(f);
   for (const m of text.matchAll(/class="([^"]*)"/g)) {
     for (const c of m[1].split(/\s+/)) if (c.startsWith('naya') && !known.has(c)) unknown.push(`${f}: .${c}`);
@@ -116,7 +116,7 @@ const site = showcase({
   docs: {
     components: read(`${skill}/references/components.md`), patterns: read(`${skill}/references/patterns.md`), quickStart: read('docs/quick-start.md'), developer: read('docs/developer-guide.md'), maintenance: read('docs/maintenance-guide.md'),
     changelog: read('CHANGELOG.md'),
-    skill: read(`${skill}/SKILL.md`), foundations: read(`${skill}/references/foundations.md`),
+    principles: read(`${skill}/references/principles.md`), skill: read(`${skill}/SKILL.md`), foundations: read(`${skill}/references/foundations.md`),
   },
 });
 for (const m of site['showcase.css'].matchAll(/var\((--naya-[\w-]+)/g)) if (!knownVars.has(m[1])) unknown.push(`showcase.css: ${m[1]}`);
@@ -140,6 +140,13 @@ for (const m of read(`${skill}/SKILL.md`).matchAll(/`((?:assets|references)\/[^`
 for (const path of ['.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json']) {
   const entry = JSON.parse(read(path)).plugins.find((p) => p.name === about.name);
   if ((entry?.source?.path ?? entry?.source) !== './plugins/naya-design') wrong.push(`${path}: must point to ./plugins/naya-design`);
+}
+// Each design principle needs its review question, a good and a bad example, and the picture of both.
+for (const p of parseExamples(read(`${skill}/references/principles.md`))) {
+  if (!p.text.includes('**Review question:**')) wrong.push(`principles.md: "${p.name}" has no review question`);
+  if (!p.examples.length || p.examples.some((e, i) => e.title !== (i % 2 ? "Don't" : 'Do')) || p.examples.length % 2) wrong.push(`principles.md: "${p.name}" needs pairs of a Do and a Don't`);
+  const picture = `references/principles/${p.slug}.png`;
+  if (!existsSync(join(root, skill, picture))) wrong.push(`${picture} is missing, run "npm run pictures"`);
 }
 if (wrong.length) console.error(wrong.join('\n'));
 if (stale.length) console.error(`Out of date, run "npm run build": ${stale.join(', ')}`);

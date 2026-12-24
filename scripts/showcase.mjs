@@ -71,6 +71,24 @@ export function showcase({ tokens, componentsCss, nayaCss, icons, sprite, versio
   const pages = [];
   const page = (group, name, id, iconName, lead, body, keywords = '') => pages.push({ group, name, id, iconName, lead, body, keywords });
 
+  // Design quality
+  const number = (i) => `<span class="naya-pill naya-pill--info">${i + 1}</span>`;
+  const principles = parseExamples(docs.principles).map((p) => {
+    const [rule, avoid, question] = p.text.replace(/^Picture: .+$/m, '').split(/\*\*(?:Avoid|Review question:)\*\*/).map((s) => s.trim());
+    return { ...p, rule, avoid, question };
+  });
+  page('Design quality', 'Design principles', 'design-principles', 'shield-check', `${principles.length} principles that make a NAYA screen look good, not only correct.`, `
+    ${md('A screen can use every token and component as intended and still look crowded, uneven or decorated. These principles describe the look both apps already have. [See each one done well and badly](#dos-and-donts).')}
+    <ol class="principles">${principles.map((p, i) => `<li class="naya-card naya-card--roomy">${number(i)}<h2 class="naya-title">${esc(p.name)}</h2><small>${esc(p.category)}</small>${md(p.rule)}<p class="naya-notice"><b>Ask:</b> ${esc(p.question)}</p><a class="naya-link" href="#dos-and-donts" data-jump="principle-${p.slug}">See the examples</a></li>`).join('')}</ol>
+    <h2>Design review</h2>${md(`Claude and Codex must do this before they show you any design. You can use the same steps for a design made by hand.\n\n${section(docs.skill, 'Design review').split('\n').filter((l) => /^\d\. /.test(l)).join('\n')}`)}`, 'quality hierarchy composition alignment spacing proportion colour icon density decoration review checklist');
+
+  const verdict = (e) => (e.title === 'Do' ? `<b class="naya-pill naya-pill--success">${icon('check')}Do</b>` : `<b class="naya-pill naya-pill--danger">${icon('x')}Don’t</b>`);
+  page('Design quality', 'Do’s and Don’ts', 'dos-and-donts', 'check', 'Each principle, done well and done badly with the same content.', `
+    <p>${principles.map((p) => `<a class="naya-chip jump" href="#dos-and-donts" data-jump="principle-${p.slug}">${esc(p.name)}</a>`).join(' ')}</p>
+    ${principles.map((p, i) => `<section class="principle" id="principle-${p.slug}"><h2 tabindex="-1">${i + 1}. ${esc(p.name)}</h2><p class="naya-muted">${esc(p.category)}</p>
+      <div class="pairs" data-picture="${p.slug}">${p.examples.map((e) => `<figure><figcaption>${verdict(e)}<span>${esc(e.text)}</span></figcaption><div class="stage" inert>${live(e.html)}</div></figure>`).join('')}</div>
+      <h3>Avoid</h3>${md(p.avoid)}</section>`).join('')}`, `do dont good bad example anti-pattern ghost watermark cropped shadow card ${principles.map((p) => p.category).join(' ')}`);
+
   // Foundations
   page('Foundations', 'Brand', 'brand', 'shield-check', 'The logo, the balance of colour, and the rules that keep both apps looking like one product.', `
     <div class="logos">
@@ -196,8 +214,8 @@ export function showcase({ tokens, componentsCss, nayaCss, icons, sprite, versio
     <div class="body"><div class="facts">${[[components.length, 'components', 'components'], [Object.keys(tokens.color).length, 'colours', 'colours'], [icons.length, 'icons', 'icons'], [patterns.length, 'mobile patterns', 'patterns'], [shots.length, 'app screens', 'screens']].map(([n, t, h]) => `<a href="#${h}"><b>${n}</b>${t}</a>`).join('')}</div>
     <h2>Where to start</h2><div class="grid starts">${[
       ['graduation-cap', 'Design with Claude or Codex', 'Install the skill once and ask for a NAYA screen.', 'quick-start'],
+      ['shield-check', 'Know what good looks like', 'Design principles, with good and bad examples.', 'design-principles'],
       ['camera', 'See how the apps look', 'Real IND and PH screens, side by side.', 'screens'],
-      ['sliders-horizontal', 'Try a component', 'Change its settings and copy the code.', 'playground'],
       ['file-text', 'Build with it', 'Add the tokens and components to an app.', 'developer-guide'],
     ].map(([g, t, d, h]) => `<a class="naya-card naya-card--roomy start" href="#${h}"><span class="naya-tile">${icon(g)}</span><b class="naya-card__title">${t}</b><p class="naya-card__text">${d}</p></a>`).join('')}</div>
     <h2>New in ${version}</h2>${md(section(docs.changelog, version))}<p><a class="naya-link" href="#changelog">See all changes</a></p></div>` });
@@ -206,7 +224,7 @@ export function showcase({ tokens, componentsCss, nayaCss, icons, sprite, versio
   const twice = ids.filter((x, i) => ids.indexOf(x) !== i);
   if (twice.length) throw new Error(`Two showcase pages have the same address: ${twice.join(', ')}`);
 
-  const groups = ['', 'Guides', 'Foundations', 'Components', ...categories, 'Mobile', 'Releases'];
+  const groups = ['', 'Guides', 'Design quality', 'Foundations', 'Components', ...categories, 'Mobile', 'Releases'];
   const nav = groups.map((g) => `<div class="menu__group">${g ? `<h2>${esc(g)}</h2>` : ''}${pages.filter((p) => p.group === g)
     .map((p) => `<a href="#${p.id}" data-find="${esc(`${p.name} ${g} ${p.keywords}`.toLowerCase())}">${esc(p.name)}</a>`).join('')}</div>`).join('');
   const views = pages.map((p) => `<article class="view${p.id === 'overview' ? ' view--overview' : ''}" data-view="${p.id}" data-title="${esc(p.name)}"${p.id === 'overview' ? '' : ' hidden'}>${p.id === 'overview' ? p.body : `<header class="head"><h1 tabindex="-1">${esc(p.name)}</h1>${p.lead ? `<p>${esc(p.lead)}</p>` : ''}</header><div class="body">${p.body}</div>`}</article>`).join('\n');
@@ -217,7 +235,7 @@ export function showcase({ tokens, componentsCss, nayaCss, icons, sprite, versio
 <head>
 <meta charset="utf-8">
 <title>NAYA Design System</title>
-<meta name="claude:search" content="Live showcase of the NAYA Design System. Browse colours, gradients, type, spacing and icons, try each UI component and its states, copy code, and see mobile patterns and IND and PH worker app screens. Style guide, component library and pattern library with a sidebar, in blue and white.">
+<meta name="claude:search" content="Live showcase of the NAYA Design System. Read the design principles with do's and don'ts, browse colours, gradients, type, spacing and icons, try each UI component and its states, copy code, and see mobile patterns and IND and PH worker app screens. Style guide, component library and pattern library with a sidebar, in blue and white.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <!-- Generated by scripts/build.mjs. Do not edit. -->

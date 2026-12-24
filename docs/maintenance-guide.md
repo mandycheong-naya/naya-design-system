@@ -9,6 +9,7 @@ For the people who change the design system or manage it for a company.
    - `tokens/tokens.json` for values
    - `components/*.css` for components, with an example in `references/components.md` in the skill
    - `references/patterns.md` in the skill for mobile layout patterns
+   - `references/principles.md` in the skill for design principles. After changing an example, run `npm run build` and then `npm run pictures`, which retakes the pictures for the skill and needs Playwright
    - `icons/` for a new icon, as an SVG from Lucide
    - `SKILL.md` and `references/foundations.md` in `plugins/naya-design/skills/naya-design/` for guidance
    - `docs/` for these guides
@@ -58,7 +59,7 @@ This is optional. It saves each person the Quick Start steps.
 | Terminal commands in Claude Code, install and update | Work |
 | Terminal commands in Codex, install and update | Work |
 | Plugins page in the ChatGPT desktop app | The service behind it works. The buttons have not been tried yet |
-| Claude Code receiving the install from the Claude account | Described by Anthropic, not tried yet |
+| Claude Code receiving the install from the Claude account | Works, seen in Claude Code on the web |
 | Claude Team, by a member or an admin | Described by Anthropic, not tried yet |
 | ChatGPT workspace import | Described by OpenAI, not tried yet |
 
@@ -81,6 +82,7 @@ The showcase is made from this repository each time it is built, so a change to 
 | `tokens/tokens.json` | New colours, type, spacing, corners and shadows, and every component that uses them |
 | `references/components.md` in the skill | A page for each `##` heading, with a live preview and code for each example |
 | `references/patterns.md` in the skill | The mobile layout patterns |
+| `references/principles.md` in the skill | The design principles, and the Do's and Don'ts with live examples |
 | `icons/` | The icon list |
 | `references/screens/` in the skill | The app screens. Name a file `ind-` or `ph-`, then what it shows |
 | `docs/` | The three guides |

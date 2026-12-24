@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0
+
+- Design principles: eight rules for how a screen should look, from one clear focus to few cards and one shadow. Each has the faults to avoid, a review question, and a good and a bad example.
+- Design review: Claude and Codex must now look at the rendered design, check it against every principle and correct what they find before they show it.
+- The showcase has two new pages, Design principles, and Do's and Don'ts.
+- Nothing about the brand, tokens or components changed.
+
 ## 1.5.0
 
 - Simpler install: one short set of steps covers Claude Pro, Claude Team and Claude Code, and one covers Codex. No commands, ZIP file or GitHub account.

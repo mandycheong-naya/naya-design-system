@@ -87,6 +87,7 @@
     if (target.matches('[data-skip]')) { e.preventDefault(); return views.find((v) => !v.hidden).querySelector('h1').focus(); }
     if (target.matches('[data-jump]')) {
       e.preventDefault();
+      if (target.hash !== location.hash) { history.pushState(null, '', target.hash); show(false); }
       $(target.dataset.jump).scrollIntoView();
       return $(target.dataset.jump).querySelector('h2').focus({ preventScroll: true });
     }

@@ -81,6 +81,24 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .start b{display:block;margin-top:14px}
 .starts{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
 
+/* Design quality */
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px;margin:var(--naya-space-6) 0 0;padding:0;list-style:none}
+.principles li{display:flex;flex-direction:column;align-items:flex-start}
+.principles h2{margin-top:12px}
+.principles small{color:var(--naya-color-muted);font-size:var(--naya-text-small)}
+.principles .prose{margin:12px 0;font-size:var(--naya-text-body)}
+.principles .naya-notice{width:100%;margin-top:auto}
+.principles .naya-link{margin-top:12px}
+.principle{padding:var(--naya-space-8) 0}
+.principle+.principle{border-top:1px solid var(--naya-color-border)}
+.principle h2:not([class]){margin:0}
+.principle>h3{margin:var(--naya-space-5) 0 8px;font-size:16px}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,390px));gap:12px 24px;margin-top:4px}
+.pairs figure{display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:12px;margin:0}
+.pairs figcaption{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:10px;align-content:start;padding-top:12px}
+.pairs figcaption .naya-icon{width:12px;height:12px}
+.pairs .stage{gap:var(--naya-space-5)}
+
 /* Foundations */
 .logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
 .logos figure{display:grid;justify-items:center;align-content:space-between;gap:20px;margin:0}
@@ -183,6 +201,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
   .menu__group a{min-height:44px}
 }
 @media(max-width:680px){
+  .pairs{grid-template-columns:minmax(0,390px)}
   .intro{grid-template-columns:minmax(0,1fr);gap:0;height:auto;padding-top:36px}
   .intro__phone{justify-self:stretch;min-width:0;height:360px;padding-top:32px}
   .intro__phone .phone{margin-inline:auto}
