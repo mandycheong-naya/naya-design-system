@@ -15,7 +15,8 @@ Paths are relative to this skill's folder.
 - `assets/icons.svg`: icon sprite (Lucide).
 - `assets/tokens.json`: every token with its use.
 - `assets/shadcn-theme.css`: maps the tokens to the variable names of Tailwind and shadcn/ui projects.
-- `assets/naya-logo.png`: the logo. Keep its colours, and put it on white or a white chip.
+- `assets/naya-logo.png`: the colour logo, for white and light backgrounds.
+- `assets/naya-logo-white.png`: the all-white logo, for the brand blue and its gradients. Never put the colour logo on blue, and do not box it in white.
 - `references/components.md`: a copy-ready example of each component. Read it before writing any markup.
 - `references/patterns.md`: whole-screen layouts to start from (main tab, detail, form, settings, empty, end of a flow).
 - `references/foundations.md`: colour, type, spacing and layout rules, and known differences between the two apps. Read it when you design a new screen or review one.

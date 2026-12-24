@@ -1,6 +1,6 @@
 {
   "name": "@naya/design-system",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Shared NAYA design tokens, UI components and Claude Design Skill",
   "private": true,
   "type": "module",
@@ -13,7 +13,8 @@
     "./shadcn-theme.css": "./dist/shadcn-theme.css",
     "./icons.svg": "./dist/icons.svg",
     "./tokens.json": "./tokens/tokens.json",
-    "./logo.png": "./brand/naya-logo.png"
+    "./logo.png": "./brand/naya-logo.png",
+    "./logo-white.png": "./brand/naya-logo-white.png"
   },
   "scripts": {
     "build": "node scripts/build.mjs",

@@ -75,7 +75,7 @@ export function showcase({ tokens, componentsCss, nayaCss, icons, sprite, versio
   page('Foundations', 'Brand', 'brand', 'shield-check', 'The logo, the balance of colour, and the rules that keep both apps looking like one product.', `
     <div class="logos">
       <figure class="naya-card naya-card--roomy"><img src="naya-logo.png" alt="NAYA logo" width="1000" height="502"><figcaption>On white</figcaption></figure>
-      <figure class="on-blue"><span><img src="naya-logo.png" alt="NAYA logo on a white chip" width="1000" height="502"></span><figcaption>On blue, inside a white chip</figcaption></figure>
+      <figure class="on-blue"><img src="naya-logo-white.png" alt="NAYA logo in white" width="1000" height="502"><figcaption>On blue, all white</figcaption></figure>
     </div>
     <h2>Colour balance</h2>
     <div class="balance" role="img" aria-label="60% neutral, 30% white and dark text, 10% blue"><span>60% neutral</span><span>30% white and dark text</span><span>10%</span></div>

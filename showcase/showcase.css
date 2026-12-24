@@ -86,8 +86,6 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .logos figure{display:grid;justify-items:center;align-content:space-between;gap:20px;margin:0}
 .logos img{display:block;width:240px}
 .on-blue{padding:20px;border-radius:var(--naya-radius-card);background:var(--naya-gradient-hero);color:var(--naya-color-on-primary)}
-.on-blue span{padding:14px 20px;border-radius:var(--naya-radius-lg);background:var(--naya-color-card)}
-.on-blue img{width:180px}
 .balance{display:grid;grid-template-columns:6fr 3fr 1fr;overflow:hidden;border:1px solid var(--naya-color-border);border-radius:var(--naya-radius-card);font-weight:600}
 .balance span{min-height:88px;padding:16px 12px}
 .balance :nth-child(1){background:var(--naya-color-panel)}

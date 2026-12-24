@@ -114,7 +114,7 @@ if (!check) {
   rmSync(join(root, 'site'), { recursive: true, force: true });
   mkdirSync(join(root, 'site/screens'), { recursive: true });
   for (const [path, content] of Object.entries(site)) writeFileSync(join(root, 'site', path), content);
-  copyFileSync(join(root, 'brand/naya-logo.png'), join(root, 'site/naya-logo.png'));
+  for (const f of ['naya-logo.png', 'naya-logo-white.png']) copyFileSync(join(root, 'brand', f), join(root, 'site', f));
   for (const f of screens) copyFileSync(join(root, screenDir, f), join(root, 'site/screens', f));
 }
 

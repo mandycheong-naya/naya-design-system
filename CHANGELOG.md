@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- White logo for blue backgrounds, `naya-logo-white.png`. It replaces the white box behind the colour logo.
+
 ## 1.1.1
 
 - PH app screens retaken: the phone's status bar and the header are now one continuous blue. They are also sharper, and shown without the demo's phone frame, like the IND screens.
