@@ -11,15 +11,17 @@ About 60% neutral, 30% white cards and dark text, 10% blue. This balance comes f
 | Action | `color-primary` | Main buttons, links, active navigation |
 | Soft action | `color-primary-soft` | Second-level buttons, icon tiles |
 | Status | `color-success`, `color-warning`, `color-danger`, each with a `-soft` background | Pills, tiles, notices |
-| Brand green | `color-brand-green` | Progress fill, the logo, small dots. Not for text or buttons |
+| Brand green | `color-brand-green` | Progress fill, small dots. Not for text or buttons |
 | Text | `color-ink`, `color-muted` | Main and secondary text |
 | Canvas | `color-surface` | Behind cards. Sign-in and welcome pages use white |
 
 ## Type
 
+Inter for everything, including large amounts and numbers.
+
 | Style | Size and weight | Use |
 |---|---|---|
-| Amount | 30 / 700, DM Sans | The main number on a summary card |
+| Amount | 30 / 700 | The main number on a summary card |
 | Title | 22 / 700 | Page title inside the content |
 | Bar title | 17 / 600 | Top bar |
 | Section | 15 / 700 | Section header with the blue bar |
@@ -58,6 +60,10 @@ The components use the first value. The other value is still in that app's proto
 | Bottom navigation label | 11 px (PH, easier to read) | 10 px (IND) |
 | Summary amount | 30 px (IND) | 32 px (PH) |
 | Row icon tile | 40 px (PH) | 36 px (IND) |
+| Large amounts and numbers | Inter | DM Sans (both prototypes) |
+| Main text, secondary text | `#0b1c34`, `#47586e` (brand guide) | `#0d1b2a`, `#5d6b7b` (both prototypes) |
+| Canvas, dividers | `#f4f7fb`, `#e3eaf3` (brand guide) | `#f6f7f9`, `#e2e7ed` (both prototypes) |
+| Progress green | `#2cc06e` (brand guide) | `#45c042` (both prototypes) |
 | Error text | `#c9303c` (PH, readable contrast) | `#ef4f5a` (IND, kept for borders) |
 | Field label | Sentence case (IND) | Small capitals (PH), as `naya-field--caps` |
 

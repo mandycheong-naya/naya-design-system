@@ -20,7 +20,7 @@ Paths are relative to this skill's folder.
 - `references/components.md`: a copy-ready example of each component. Read it before writing any markup.
 - `references/patterns.md`: whole-screen layouts to start from (main tab, detail, form, settings, empty, end of a flow).
 - `references/foundations.md`: colour, type, spacing and layout rules, and known differences between the two apps. Read it when you design a new screen or review one.
-- `references/screens/`: real screens. Open the closest one or two before you design.
+- `references/screens/`: real screens, shown with the current font and colours. Open the closest one or two before you design.
   - `ph-home.png`: header, summary card, steps, quick actions, list
   - `ind-money.png`: summary card, feature card, section headers
   - `ph-salary.png`: a detail screen with a ring, a slider and many numbers
@@ -38,7 +38,7 @@ Paths are relative to this skill's folder.
 1. Find out which app and which screen. Keep its features, content, order, wording and flow exactly as they are, unless you were asked to change them.
 2. Look at the closest reference screens.
 3. Build with the components. In a project that has its own components, such as a React app, keep them and apply the tokens and measurements instead.
-4. For a standalone page, include the contents of `assets/naya.css` and the symbols you need from `assets/icons.svg`, and load Inter and DM Sans.
+4. For a standalone page, include the contents of `assets/naya.css` and the symbols you need from `assets/icons.svg`, and load Inter.
 5. If no component fits, combine existing ones and use only existing tokens. Say that the piece is new, so the team can decide whether to add it to the design system.
 6. Look at the rendered result at 390 px wide, then go through the checklist.
 
@@ -47,7 +47,7 @@ Paths are relative to this skill's folder.
 - Blue is for actions. Green, amber and red are for status. Never make a green main button.
 - One large primary button and at most one summary card on a screen.
 - White cards on the light grey surface, 16 px side margins, 20 px between sections.
-- Inter for text. DM Sans only for large amounts and numbers.
+- Inter for everything, including large amounts and numbers. No second font.
 - Outline icons from the Lucide set, one style throughout. No emoji as icons.
 - Light mode only. Neither app has a dark mode.
 - Do not copy features from one country's screens into another's. The reference screens show style, not requirements.

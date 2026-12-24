@@ -12,5 +12,5 @@
 .naya-overline{font-size:var(--naya-text-micro);letter-spacing:.05em;text-transform:uppercase}
 .naya-muted{color:var(--naya-color-muted)}
 .naya-small{font-size:var(--naya-text-small)}
-.naya-amount{font:700 var(--naya-text-amount)/1.2 var(--naya-font-display);font-variant-numeric:tabular-nums}
+.naya-amount{font:700 var(--naya-text-amount)/1.2 var(--naya-font-body);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.naya *,.naya *::before,.naya *::after{transition:none!important;animation:none!important}}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+- Inter is now the only font. DM Sans is gone from large amounts and numbers, so pages no longer need to load it. The token `font-display` still works and now gives Inter.
+- Text, divider, canvas and progress colours follow the NAYA brand guide: `ink` #0b1c34, `muted` #47586e, `border` #e3eaf3, `surface` #f4f7fb, `brand-green` #2cc06e. Shadows use the new navy.
+- App screens retaken with this font and these colours. The prototypes themselves are unchanged.
+
 ## 1.3.0
 
 - The Design Skill now also installs in OpenAI Codex. Claude and Codex read the same skill folder, so there is one skill to maintain.

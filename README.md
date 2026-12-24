@@ -84,7 +84,7 @@ The components are plain HTML and CSS, so they work with any framework. Examples
 Load the fonts in every project:
 
 ```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 ```
 
 ### In a project with npm

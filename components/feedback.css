@@ -21,6 +21,6 @@
 .naya-upload[data-state=done] .naya-tile{background:var(--naya-color-success);color:#fff}
 /* Use on a native <dialog>; open it with showModal(). */
 .naya-dialog{width:min(358px,calc(100vw - 32px));padding:var(--naya-space-5);border:0;border-radius:var(--naya-radius-card);background:var(--naya-color-card);color:var(--naya-color-ink);box-shadow:var(--naya-shadow-pop)}
-.naya-dialog::backdrop{background:rgba(13,27,42,.55)}
+.naya-dialog::backdrop{background:rgba(11,28,52,.55)}
 .naya-dialog--sheet{width:100%;max-width:390px;max-height:85vh;margin:auto auto 0;border-radius:var(--naya-radius-xl) var(--naya-radius-xl) 0 0}
 .naya-dialog__title{font-size:18px;font-weight:600}
