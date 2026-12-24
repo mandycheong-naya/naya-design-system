@@ -42,7 +42,7 @@ For any screen, component or style work, use the naya-design:naya-design skill.
 
 ## Use the components
 
-The components are plain HTML and CSS, so they work with any framework. Examples to copy are in [components.md](../plugins/naya-design/skills/naya-design/references/components.md).
+The components are plain HTML and CSS, so they work with any framework. Examples to copy are in [components.md](../plugins/naya-design/skills/naya-design/references/components.md), and for the Admin Portal also in [admin-components.md](../plugins/naya-design/skills/naya-design/references/admin-components.md).
 
 Load the font in every project:
 
@@ -87,3 +87,9 @@ Copy `dist/naya.css` and `dist/icons.svg` into the project, then:
 ```
 
 Every class starts with `naya-`, so nothing clashes with the styles already in the PH prototype.
+
+### Admin Portal
+
+The same files hold the Admin Portal's components. Put `naya` on `<body>` and `naya-admin` on the element around the sidebar and the page. Whole pages to copy are in [admin-patterns.md](../plugins/naya-design/skills/naya-design/references/admin-patterns.md).
+
+The parts answer to the width of their container, so the browser must support CSS container queries and `:has()`: Chrome 105, Safari 16 and Firefox 121, or newer.

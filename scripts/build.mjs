@@ -35,7 +35,7 @@ const shadcn = {
 const shadcnCss = `${banner}/* Load after tokens.css. */\n:root {\n  --radius: 1rem;\n${Object.entries(shadcn)
   .map(([k, v]) => `  --${k}: var(--naya-${v});`).join('\n')}\n}\n`;
 
-const order = ['base', 'button', 'field', 'card', 'list', 'navigation', 'progress', 'feedback'];
+const order = ['base', 'button', 'field', 'card', 'list', 'navigation', 'progress', 'feedback', 'admin-layout', 'admin-data', 'admin-form'];
 const componentsCss = banner + order.map((n) => `\n/* ${n} */\n${read(`components/${n}.css`)}`).join('');
 
 const icons = readdirSync(join(root, 'icons')).filter((f) => f.endsWith('.svg')).sort();
@@ -49,14 +49,14 @@ const sprite = `<!-- Icons from Lucide (ISC license, see icons/LICENSE) -->\n<sv
 const skill = 'plugins/naya-design/skills/naya-design';
 const about = {
   name: 'naya-design', version, author: { name: 'NAYA' },
-  description: 'Design and restyle NAYA worker app screens with the shared tokens, components and visual references.',
+  description: 'Design and restyle NAYA Worker App and Admin Portal screens with the shared tokens, components and visual references.',
 };
 const manifest = (data) => `${JSON.stringify(data, null, 2)}\n`;
 const claudeManifest = manifest({ ...about, displayName: 'NAYA Design' });
 const codexManifest = manifest({
   $schema: 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json', ...about,
   extensions: { 'com.openai': { interface: {
-    displayName: 'NAYA Design', shortDescription: 'One look for the NAYA worker apps', developerName: 'NAYA', category: 'Design', brandColor: tokens.color.primary.value,
+    displayName: 'NAYA Design', shortDescription: 'One look for the NAYA Worker App and Admin Portal', developerName: 'NAYA', category: 'Design', brandColor: tokens.color.primary.value,
   } } },
 });
 const outputs = {
@@ -92,7 +92,8 @@ const known = new Set([...componentsCss.matchAll(/\.(naya[\w-]*)/g)].map((m) => 
 const knownVars = new Set([...tokensCss.matchAll(/(--naya-[\w-]+):/g)].map((m) => m[1]));
 const unknown = [];
 for (const m of componentsCss.matchAll(/var\((--naya-[\w-]+)/g)) if (!knownVars.has(m[1])) unknown.push(m[1]);
-for (const f of [`${skill}/references/components.md`, `${skill}/references/patterns.md`, `${skill}/references/principles.md`]) {
+for (const f of [`${skill}/references/components.md`, `${skill}/references/patterns.md`, `${skill}/references/principles.md`,
+  `${skill}/references/admin-components.md`, `${skill}/references/admin-patterns.md`, `${skill}/references/admin-principles.md`]) {
   const text = read(f);
   for (const m of text.matchAll(/class="([^"]*)"/g)) {
     for (const c of m[1].split(/\s+/)) if (c.startsWith('naya') && !known.has(c)) unknown.push(`${f}: .${c}`);
@@ -117,6 +118,8 @@ const site = showcase({
     components: read(`${skill}/references/components.md`), patterns: read(`${skill}/references/patterns.md`), quickStart: read('docs/quick-start.md'), developer: read('docs/developer-guide.md'), maintenance: read('docs/maintenance-guide.md'),
     changelog: read('CHANGELOG.md'),
     principles: read(`${skill}/references/principles.md`), skill: read(`${skill}/SKILL.md`), foundations: read(`${skill}/references/foundations.md`),
+    mobile: read(`${skill}/references/mobile.md`), desktop: read(`${skill}/references/desktop.md`),
+    adminComponents: read(`${skill}/references/admin-components.md`), adminPatterns: read(`${skill}/references/admin-patterns.md`), adminPrinciples: read(`${skill}/references/admin-principles.md`),
   },
 });
 for (const m of site['showcase.css'].matchAll(/var\((--naya-[\w-]+)/g)) if (!knownVars.has(m[1])) unknown.push(`showcase.css: ${m[1]}`);
@@ -141,12 +144,22 @@ for (const path of ['.claude-plugin/marketplace.json', '.agents/plugins/marketpl
   const entry = JSON.parse(read(path)).plugins.find((p) => p.name === about.name);
   if ((entry?.source?.path ?? entry?.source) !== './plugins/naya-design') wrong.push(`${path}: must point to ./plugins/naya-design`);
 }
-// Each design principle needs its review question, a good and a bad example, and the picture of both.
-for (const p of parseExamples(read(`${skill}/references/principles.md`))) {
-  if (!p.text.includes('**Review question:**')) wrong.push(`principles.md: "${p.name}" has no review question`);
-  if (!p.examples.length || p.examples.some((e, i) => e.title !== (i % 2 ? "Don't" : 'Do')) || p.examples.length % 2) wrong.push(`principles.md: "${p.name}" needs pairs of a Do and a Don't`);
-  const picture = `references/principles/${p.slug}.png`;
-  if (!existsSync(join(root, skill, picture))) wrong.push(`${picture} is missing, run "npm run pictures"`);
+// Each design principle needs its review question once, and for each product a good and a bad example and the picture of both.
+const principles = parseExamples(read(`${skill}/references/principles.md`));
+const adminPrinciples = parseExamples(read(`${skill}/references/admin-principles.md`));
+if (principles.map((p) => p.name).join() !== adminPrinciples.map((p) => p.name).join()) wrong.push('admin-principles.md: must have the same principles as principles.md, in the same order');
+for (const p of principles) if (!p.text.includes('**Review question:**')) wrong.push(`principles.md: "${p.name}" has no review question`);
+for (const [file, prefix, list] of [['principles.md', '', principles], ['admin-principles.md', 'admin-', adminPrinciples]]) {
+  for (const p of list) {
+    if (!p.examples.length || p.examples.some((e, i) => e.title !== (i % 2 ? "Don't" : 'Do')) || p.examples.length % 2) wrong.push(`${file}: "${p.name}" needs pairs of a Do and a Don't`);
+    const picture = `references/principles/${prefix}${p.slug}.png`;
+    if (!existsSync(join(root, skill, picture))) wrong.push(`${picture} is missing, run "npm run pictures"`);
+    if (!p.text.includes(`Picture: \`${picture.replace('references/', '')}\``)) wrong.push(`${file}: "${p.name}" must name its picture`);
+  }
+}
+// The guidelines and the skill may only name reference files that exist.
+for (const f of ['mobile', 'desktop', 'foundations', 'components', 'admin-components', 'principles', 'admin-principles']) {
+  for (const m of read(`${skill}/references/${f}.md`).matchAll(/\]\(([\w-]+\.md)\)/g)) if (!existsSync(join(root, skill, 'references', m[1]))) wrong.push(`${f}.md: ${m[1]} does not exist`);
 }
 if (wrong.length) console.error(wrong.join('\n'));
 if (stale.length) console.error(`Out of date, run "npm run build": ${stale.join(', ')}`);

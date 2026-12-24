@@ -1,0 +1,20 @@
+/* Admin Portal: forms and the dialogs that review or edit one record */
+.naya-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));align-items:start;gap:16px}
+.naya-form__wide{grid-column:1/-1}
+.naya-form__actions{display:flex;flex-wrap:wrap;grid-column:1/-1;justify-content:flex-end;gap:8px}
+/* Keeps a destructive action away from the others */
+.naya-form__apart{margin-right:auto}
+.naya-dialog--form,.naya-dialog--review{padding:var(--naya-space-6)}
+.naya-dialog--form{width:min(640px,calc(100vw - 32px))}
+.naya-dialog--review{width:min(860px,calc(100vw - 32px))}
+.naya-dialog__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:var(--naya-space-4)}
+.naya-dialog__head .naya-iconbtn{margin:-10px -12px 0 0}
+.naya-dialog__body{display:flex;flex-direction:column;gap:var(--naya-space-5);container:naya-dialog/inline-size}
+.naya-dialog__foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:var(--naya-space-5);padding-top:var(--naya-space-4);border-top:1px solid var(--naya-color-border)}
+/* Source document beside the details to check against it */
+.naya-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:var(--naya-space-6)}
+.naya-split>*{min-width:0}
+.naya-document{max-height:380px;padding:var(--naya-space-5);overflow-y:auto;border:1px solid var(--naya-color-border);border-radius:var(--naya-radius-sm);line-height:1.6}
+.naya-document>*+*{margin-top:12px}
+.naya-document mark{padding:1px 4px;border-radius:4px;background:var(--naya-color-primary-soft);color:inherit;font-weight:600}
+@container naya-dialog (max-width:600px){.naya-split{grid-template-columns:minmax(0,1fr)}}

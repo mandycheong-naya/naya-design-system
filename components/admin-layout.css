@@ -1,0 +1,35 @@
+/* Admin Portal: the frame of every desktop page. The parts answer to the width of .naya-admin, not of the window. */
+.naya-admin{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100%;container:naya-admin/inline-size;background:var(--naya-color-surface)}
+.naya-sidebar{display:flex;flex:0 0 var(--naya-size-sidebar);flex-direction:column;gap:16px;min-width:0;padding:20px 12px;border-right:1px solid var(--naya-color-border);background:var(--naya-color-background)}
+.naya-sidebar__brand{display:flex;align-items:center;gap:12px;padding:0 12px}
+.naya-sidebar__brand img{width:64px;height:auto;flex:none}
+.naya-sidebar__brand b{font-size:var(--naya-text-body);font-weight:600;line-height:1.25}
+.naya-sidebar__nav{display:flex;flex-direction:column;gap:2px}
+.naya-sidebar__item{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:var(--naya-size-control-md);padding:8px 12px;border:0;border-radius:var(--naya-radius-sm);background:none;color:var(--naya-color-muted);font-size:var(--naya-text-body);font-weight:500;text-align:left;text-decoration:none;transition:background var(--naya-motion-fast)}
+.naya-sidebar__item:hover{background:var(--naya-color-panel);color:var(--naya-color-ink)}
+.naya-sidebar__item[aria-current=page]{background:var(--naya-color-primary-soft);color:var(--naya-color-primary);font-weight:600}
+.naya .naya-sidebar__item:focus-visible{outline-offset:-2px}
+.naya-sidebar__foot{margin-top:auto;padding:12px 12px 0;border-top:1px solid var(--naya-color-border);color:var(--naya-color-muted);font-size:var(--naya-text-small);overflow-wrap:anywhere}
+.naya-admin__main{display:flex;flex:1 1 0;flex-direction:column;gap:var(--naya-space-6);min-width:0;max-width:var(--naya-size-content);padding:var(--naya-space-6) clamp(16px,3cqi,40px) 64px}
+.naya-admin__main>*{flex:none;min-width:0}
+/* A section header and what it introduces, closer together than two sections */
+.naya-group{display:flex;flex-direction:column;gap:var(--naya-space-3)}
+.naya-group>*{min-width:0}
+.naya-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));align-items:start;gap:var(--naya-space-4)}
+.naya-pagehead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px}
+.naya-pagehead__main{flex:1 1 300px;min-width:0}
+.naya-pagehead__title{font-size:var(--naya-text-page);font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.naya-pagehead__actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.naya-pagehead__actions select.naya-input{width:auto;max-width:100%}
+.naya-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--naya-radius-full);background:var(--naya-color-primary);color:var(--naya-color-on-primary);font-size:var(--naya-text-micro);font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.naya-tabs__item .naya-count{margin-left:4px}
+/* On a narrow window a short page keeps its navigation row and content at the top. */
+@media (max-width:900px){.naya-admin{align-content:flex-start}}
+@container naya-admin (max-width:900px){
+  .naya-sidebar{flex-basis:100%;gap:8px;padding:12px 16px 8px;border-right:0;border-bottom:1px solid var(--naya-color-border)}
+  .naya-sidebar__brand{padding:0}
+  .naya-sidebar__nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+  .naya-sidebar__item{flex:none}
+  .naya-sidebar__foot{display:none}
+  .naya-admin__main{flex-basis:100%;gap:var(--naya-space-5)}
+}

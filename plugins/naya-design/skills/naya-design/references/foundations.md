@@ -1,6 +1,6 @@
 # Foundations
 
-Values are in `../assets/tokens.json`. This page says how to use them.
+Shared by the Worker App and the Admin Portal. Values are in `../assets/tokens.json`. This page says how to use them.
 
 ## Colour
 
@@ -22,6 +22,7 @@ Inter for everything, including large amounts and numbers.
 | Style | Size and weight | Use |
 |---|---|---|
 | Amount | 30 / 700 | The main number on a summary card |
+| Page | 26 / 700 | Admin Portal: page title and dashboard numbers |
 | Title | 22 / 700 | Page title inside the content |
 | Bar title | 17 / 600 | Top bar |
 | Section | 15 / 700 | Section header with the blue bar |
@@ -32,13 +33,9 @@ Inter for everything, including large amounts and numbers.
 
 Titles use slightly tight letter spacing (-0.025em). Capital labels use wide spacing (0.05em).
 
-## Layout
+## Spacing
 
-- Design at 390 px wide. Content sits 16 px from each side.
-- 20 px between sections, 8 px between stacked buttons, 12 px between an icon and its text.
-- Main tabs: blue app header, content, bottom navigation. Other screens: white top bar with a back button.
-- The phone's status bar (time and battery) continues the header: one gradient behind both on a main tab, white above a white top bar. Never a separate shade.
-- Order on a main tab: the one thing the person needs now, then shortcuts, then lists.
+Only these steps: 4, 8, 12, 16, 20, 24 and 32 px. How a page is laid out depends on the product: [mobile.md](mobile.md) for the Worker App, [desktop.md](desktop.md) for the Admin Portal.
 
 ## Shape and depth
 
@@ -49,7 +46,7 @@ Titles use slightly tight letter spacing (-0.025em). Capital labels use wide spa
 
 Lucide, 2 px stroke. 16 px in buttons, 18 px in tiles, 20 px in bars, 24 px in the centre navigation button.
 
-## Where the two apps differ
+## Where the two worker apps differ
 
 The components use the first value. The other value is still in that app's prototype.
 
@@ -71,4 +68,4 @@ The components use the first value. The other value is still in that app's proto
 
 - Job Score, match score, skill tags and loan demo styles in IND: they belong to IND features, and some still use the older teal and yellow brand.
 - Partner branding, such as Singpass, and Google sign-in.
-- The other PH portals (agency, employer, insurer, admin). They have not been moved to this look.
+- The other PH portals (agency, employer, insurer, remittance). They use the same page frame as the Admin Portal, but were not reviewed for this system.

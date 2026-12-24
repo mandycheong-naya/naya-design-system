@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.0
+
+- The design system now covers the Admin Portal as well as the Worker App. It is still one repository and one Design Skill, with one brand, one set of tokens and one set of design principles.
+- The skill first decides which product a screen is for, then uses that product's guidelines, layouts, components and review widths.
+- Separate guidelines: mobile for the Worker App and desktop for the Admin Portal.
+- New Admin Portal components, based on the PH Admin Portal: sidebar, page header, tabs with counts, dashboard numbers, work queue, data table, filters, pagination, record details, form and review dialogs. Buttons, fields, cards, pills and the rest are the shared ones.
+- Five desktop page layouts, a good and a bad desktop example for every design principle, and six PH Admin Portal screens.
+- The showcase has separate Worker App and Admin Portal sections.
+- Three new tokens: `text-page`, `size-sidebar` and `size-content`. No existing token, class or Worker App design changed.
+
 ## 1.6.0
 
 - Design principles: eight rules for how a screen should look, from one clear focus to few cards and one shadow. Each has the faults to avoid, a review question, and a good and a bad example.

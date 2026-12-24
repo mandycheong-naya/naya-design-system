@@ -1,4 +1,4 @@
-// Takes the picture of each design principle for the skill, from the Do's and Don'ts page of the showcase.
+// Takes the picture of each design principle for the skill, from the Do's and Don'ts pages of the showcase.
 // Run it after "npm run build" when an example or the look of a component changes. It needs Playwright:
 //   npm install --no-save playwright && npx playwright install chromium && npm run pictures
 import { mkdirSync, rmSync } from 'node:fs';
@@ -12,10 +12,16 @@ mkdirSync(folder, { recursive: true });
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-await page.goto(`${new URL('../site/index.html', import.meta.url)}#dos-and-donts`);
-await page.addStyleTag({ content: '.pairs{width:836px;padding:4px 16px 16px}' });
-await page.evaluate(() => document.fonts.ready);
-const pairs = await page.locator('[data-picture]').all();
-for (const pair of pairs) await pair.screenshot({ path: `${folder}${await pair.getAttribute('data-picture')}.png` });
+let count = 0;
+for (const [address, width] of [['dos-and-donts', 836], ['admin-dos-and-donts', 832]]) {
+  await page.goto('about:blank');
+  await page.goto(`${new URL('../site/index.html', import.meta.url)}#${address}`);
+  await page.addStyleTag({ content: `.pairs{width:${width}px;padding:4px 16px 16px}` });
+  await page.evaluate(() => document.fonts.ready);
+  for (const pair of await page.locator(`[data-view="${address}"] [data-picture]`).all()) {
+    await pair.screenshot({ path: `${folder}${await pair.getAttribute('data-picture')}.png` });
+    count++;
+  }
+}
 await browser.close();
-console.log(`Took ${pairs.length} pictures.`);
+console.log(`Took ${count} pictures.`);

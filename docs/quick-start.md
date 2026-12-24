@@ -48,7 +48,11 @@ In Codex, start with the skill's name, because Codex doesn't always pick it by i
 
 > $naya-design:naya-design Build a phone screen for the IND worker app where a worker adds a bank account.
 
-The result should have a white background with blue buttons, rounded white cards and the Inter font. If it doesn't, ask: "Did you use the NAYA design skill?"
+The same skill designs the Admin Portal. Say so, and it makes a desktop page:
+
+> Use the NAYA design skill. Build an Admin Portal page where staff find and review new companies.
+
+The result should have blue buttons, rounded white cards on light grey, and the Inter font. An Admin Portal page also has a sidebar on the left. If it doesn't, ask: "Did you use the NAYA design skill?"
 
 ## Get updates
 

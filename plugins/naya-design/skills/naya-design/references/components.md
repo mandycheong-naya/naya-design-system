@@ -4,6 +4,8 @@ Plain HTML and CSS. They work in any framework, need no JavaScript, and hold no 
 
 Icons: `<svg class="naya-icon" aria-hidden="true"><use href="icons.svg#house"/></svg>`. Point `href` at your copy of `icons.svg`. In React, use `lucide-react` with the same names.
 
+Every component here is shared by the Worker App and the Admin Portal, unless it is marked `For: Worker App`. What only the Admin Portal needs is in [admin-components.md](admin-components.md).
+
 The showcase website is built from this page. Each heading becomes a page there, with a live preview of every example.
 
 ## Buttons
@@ -83,6 +85,7 @@ A text link is for a small second action. An icon button always needs an `aria-l
 ## Quick actions
 
 Category: Actions
+For: Worker App
 
 Three or four shortcuts in one card.
 
@@ -206,6 +209,7 @@ Set `data-state="done"` once the file is uploaded.
 ## Summary card
 
 Category: Cards and lists
+For: Worker App
 
 One main number on blue, details below. Use at most one on a screen. The details and the action are optional.
 
@@ -338,6 +342,7 @@ Tiles are round next to text, and square with soft corners in quick actions.
 ## App header
 
 Category: Navigation
+For: Worker App
 
 Blue header for the main tabs. Use the top bar on every other screen.
 
@@ -356,6 +361,7 @@ Blue header for the main tabs. Use the top bar on every other screen.
 ## Top bar
 
 Category: Navigation
+For: Worker App
 
 For every screen that is not a main tab.
 
@@ -370,6 +376,7 @@ For every screen that is not a main tab.
 ## Bottom navigation
 
 Category: Navigation
+For: Worker App
 
 Four or five items. The raised centre item is for the app's most important tab, and each country chooses its own items.
 
@@ -514,6 +521,7 @@ While a card is waiting for its content.
 ## Result
 
 Category: Status and feedback
+For: Worker App
 
 For the end of a flow, above a title and a large button.
 

@@ -7,11 +7,11 @@ For the people who change the design system or manage it for a company.
 1. Make a branch.
 2. Edit the source files:
    - `tokens/tokens.json` for values
-   - `components/*.css` for components, with an example in `references/components.md` in the skill
-   - `references/patterns.md` in the skill for mobile layout patterns
-   - `references/principles.md` in the skill for design principles. After changing an example, run `npm run build` and then `npm run pictures`, which retakes the pictures for the skill and needs Playwright
+   - `components/*.css` for components, with an example in `references/components.md` in the skill. Mark one that only the Worker App uses with `For: Worker App`. Admin Portal components are in `components/admin-*.css`, with examples in `references/admin-components.md`
+   - `references/patterns.md` in the skill for phone layouts, and `references/admin-patterns.md` for desktop pages
+   - `references/principles.md` in the skill for design principles, and `references/admin-principles.md` for their desktop examples. After changing an example, run `npm run build` and then `npm run pictures`, which retakes the pictures for the skill and needs Playwright
    - `icons/` for a new icon, as an SVG from Lucide
-   - `SKILL.md` and `references/foundations.md` in `plugins/naya-design/skills/naya-design/` for guidance
+   - `SKILL.md` and `references/` in `plugins/naya-design/skills/naya-design/` for guidance: `foundations.md` for what both products share, `mobile.md` for the Worker App and `desktop.md` for the Admin Portal
    - `docs/` for these guides
 3. Raise the version in `package.json` and add it to `CHANGELOG.md`. People only receive a change when this number changes.
 4. Run `npm run build`. It needs Node.js 22 or newer and installs nothing. Never edit `dist/`, `site/`, either `plugin.json`, or the skill's `assets/` by hand.
@@ -29,6 +29,10 @@ After the merge, the new version reaches everyone as described in [Get updates](
 ### What belongs here
 
 Add something when both countries can use it. Keep these in each country's own app: features, business rules, currencies, partner names, legal text and translations.
+
+### Worker App, Admin Portal or shared
+
+Use a shared component if one fits, in both products. Add an admin component only for something a phone screen never needs. Colours, type, shapes and principles are shared, so change them in one place and check both products.
 
 ## One skill for every tool
 
@@ -81,10 +85,12 @@ The showcase is made from this repository each time it is built, so a change to 
 |---|---|
 | `tokens/tokens.json` | New colours, type, spacing, corners and shadows, and every component that uses them |
 | `references/components.md` in the skill | A page for each `##` heading, with a live preview and code for each example |
-| `references/patterns.md` in the skill | The mobile layout patterns |
-| `references/principles.md` in the skill | The design principles, and the Do's and Don'ts with live examples |
+| `references/patterns.md` in the skill | The phone layouts |
+| `references/admin-components.md` and `references/admin-patterns.md` in the skill | The Admin Portal's components and page layouts |
+| `references/mobile.md` and `references/desktop.md` in the skill | The guidelines of each product |
+| `references/principles.md` and `references/admin-principles.md` in the skill | The design principles, and the Do's and Don'ts with live examples |
 | `icons/` | The icon list |
-| `references/screens/` in the skill | The app screens. Name a file `ind-` or `ph-`, then what it shows |
+| `references/screens/` in the skill | The app screens. Name a file `ind-` or `ph-`, then `admin-` for the Admin Portal, then what it shows |
 | `docs/` | The three guides |
 | `CHANGELOG.md` and the version number | Version information |
 

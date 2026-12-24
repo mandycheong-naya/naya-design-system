@@ -100,8 +100,9 @@
       return dialog.showModal();
     }
     if (target.getAttribute('href') === '#') e.preventDefault();
-    if (!target.closest('.stage,.phone,.state,#play-pick,#screen-filter')) return;
-    if (target.matches('.naya-nav__item')) choose(target, all('.naya-nav__item', target.parentElement), 'aria-current', 'page', null);
+    if (!target.closest('.stage,.phone,.desk,.state,#play-pick,#screen-filter')) return;
+    const place = ['.naya-nav__item', '.naya-sidebar__item', '.naya-pagination .naya-btn[aria-label]'].find((x) => target.matches(x));
+    if (place) choose(target, all(place, target.parentElement), 'aria-current', 'page', null);
     else if (target.matches('.naya-tabs__item,.naya-chip')) {
       const attribute = target.hasAttribute('aria-selected') ? 'aria-selected' : 'aria-pressed';
       choose(target, [...target.parentElement.children], attribute, 'true', 'false');
@@ -117,7 +118,7 @@
   document.addEventListener('submit', (e) => e.preventDefault());
 
   // App screens
-  const shots = all('.shot');
+  let shots = [];
   let current = 0;
   const open = (i) => {
     const visible = shots.filter((s) => !s.hidden);
@@ -125,10 +126,12 @@
     const { src, title } = visible[current].dataset;
     $('viewer-image').src = src;
     $('viewer-image').alt = $('viewer-title').textContent = title;
+    $('viewer').classList.toggle('viewer--wide', Boolean(visible[current].closest('.shots--wide')));
     $('viewer-image').parentElement.scrollTop = 0;
     if (!$('viewer').open) $('viewer').showModal();
   };
-  for (const s of shots) s.addEventListener('click', () => open(shots.filter((x) => !x.hidden).indexOf(s)));
+  // The viewer goes through the screens of the page it was opened from.
+  for (const s of all('.shot')) s.addEventListener('click', () => { shots = all('.shot', s.parentElement); open(shots.filter((x) => !x.hidden).indexOf(s)); });
   $('viewer-prev').addEventListener('click', () => open(current - 1));
   $('viewer-next').addEventListener('click', () => open(current + 1));
   $('viewer-close').addEventListener('click', () => $('viewer').close());
@@ -138,7 +141,7 @@
     if (e.key === 'ArrowRight') open(current + 1);
   });
   for (const b of all('#screen-filter button')) {
-    b.addEventListener('click', () => { for (const s of shots) s.hidden = b.dataset.country !== 'All' && s.dataset.country !== b.dataset.country; });
+    b.addEventListener('click', () => { for (const s of all('.shot', b.closest('.view'))) s.hidden = b.dataset.country !== 'All' && s.dataset.country !== b.dataset.country; });
   }
 
   // Playground. Each entry has settings, as [name, label, start value, options], and the code they make.

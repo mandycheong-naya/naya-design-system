@@ -1,6 +1,8 @@
 # Design principles
 
-Using the right tokens and components is not enough. A screen can follow all of them and still look crowded, uneven or decorated. These eight principles say what makes a NAYA screen look good. They describe the look both apps already have and add no new style.
+Using the right tokens and components is not enough. A screen can follow all of them and still look crowded, uneven or decorated. These eight principles say what makes a NAYA screen look good. They describe the look NAYA already has and add no new style.
+
+They apply to the Worker App and the Admin Portal alike. The examples here are phone screens. For a desktop page, read [admin-principles.md](admin-principles.md) as well.
 
 Each principle has a rule, the faults to avoid, one question for the design review, and a good and a bad example. The bad examples use inline styles to show the fault, so never copy from them. The pictures show the good example on the left and the bad one on the right.
 

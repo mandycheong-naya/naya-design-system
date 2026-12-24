@@ -1,9 +1,9 @@
 {
   "name": "naya-design",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "author": {
     "name": "NAYA"
   },
-  "description": "Design and restyle NAYA worker app screens with the shared tokens, components and visual references.",
+  "description": "Design and restyle NAYA Worker App and Admin Portal screens with the shared tokens, components and visual references.",
   "displayName": "NAYA Design"
 }
