@@ -1,0 +1,12 @@
+{
+  "name": "naya-design-system",
+  "interface": { "displayName": "NAYA Design System" },
+  "plugins": [
+    {
+      "name": "naya-design",
+      "source": { "source": "local", "path": "./plugins/naya-design" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Design"
+    }
+  ]
+}

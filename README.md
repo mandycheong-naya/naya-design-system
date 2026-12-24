@@ -4,7 +4,7 @@ One shared look for the NAYA worker apps. The Indonesia (IND) and Philippines (P
 
 | What | Where | For |
 |---|---|---|
-| Design Skill | `plugins/naya-design/` | Anyone who designs or builds NAYA screens with Claude |
+| Design Skill | `plugins/naya-design/` | Anyone who designs or builds NAYA screens with Claude or Codex |
 | Design tokens | `tokens/tokens.json` | Colours, type, spacing, corners, shadows |
 | UI components | `components/`, ready to use in `dist/` | Developers and prototype builders |
 | Icons and logo | `icons/`, `brand/` | Everyone |
@@ -17,19 +17,13 @@ You need read access to this private repository. Ask the repository owner to add
 
 ## Use the Design Skill
 
-Install it once. After that, updates arrive on their own ([how updates work](docs/updates.md)).
+There is one skill, and it works in Claude Code and in OpenAI Codex. Both install the same folder from this repository, including the tokens, components, icons and screens, so neither needs the other. Follow the steps for the tool you use. Updates then come from this repository ([how updates work](docs/updates.md)).
 
-### In Claude (web, desktop, Cowork)
+Your computer must be able to open this repository on GitHub. If it can't, run `gh auth login`, then `gh auth setup-git`.
 
-On a Claude Team or Enterprise plan, an Owner connects this repository once, and everyone gets the skill:
+### Claude Code
 
-1. Open [Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills?tab=inventory).
-2. Select **Add**, then **Sync from GitHub**, and choose `mandycheong-naya/naya-design-system`.
-3. Leave **Sync automatically** on, choose the default access, and select **Create**.
-
-Members don't need GitHub access for this.
-
-### In Claude Code
+Install, inside Claude Code:
 
 ```
 /plugin marketplace add mandycheong-naya/naya-design-system
@@ -38,17 +32,54 @@ Members don't need GitHub access for this.
 
 Then open `/plugin`, go to **Marketplaces**, select `naya-design-system`, and turn on auto-update.
 
-Your computer must already be signed in to GitHub. If it isn't, run `gh auth login`, then `gh auth setup-git`.
+Use it by asking for a NAYA screen, or by name:
 
-### Then ask Claude
+> /naya-design:naya-design Build the "Add bank account" screen for the PH worker app.
 
-> Use the NAYA design skill to build the "Add bank account" screen for the PH worker app.
+To update right away, run this in a terminal, then restart Claude Code:
 
-> Review this IND screen against the NAYA design skill.
+```
+claude plugin marketplace update naya-design-system
+claude plugin update naya-design@naya-design-system
+```
+
+### Codex
+
+Install, in a terminal:
+
+```
+codex plugin marketplace add mandycheong-naya/naya-design-system
+codex plugin add naya-design@naya-design-system
+```
+
+Then start a new Codex session. Always name the skill in Codex, because Codex sees only its name until it is opened:
+
+> $naya-design:naya-design Build the "Add bank account" screen for the PH worker app.
+
+To update right away, then start a new session:
+
+```
+codex plugin marketplace upgrade naya-design-system
+```
+
+### Make it automatic in an app's own repository
+
+Add this line to `CLAUDE.md` for Claude Code, and to `AGENTS.md` for Codex. Each person still installs the skill once.
+
+```
+For any screen, component or style work, use the naya-design:naya-design skill.
+```
+
+### For a whole organisation
+
+| You have | An admin does this once | Then |
+|---|---|---|
+| Claude Team or Enterprise | [Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills?tab=inventory) > **Add** > **Sync from GitHub**, choose `mandycheong-naya/naya-design-system`, and leave **Sync automatically** on | Everyone gets the skill in Claude on web and desktop, without a GitHub account |
+| A ChatGPT workspace | **Admin** > **Plugins** > **Add** > **Import marketplace**, and enter this repository's address | The workspace gets the plugin, and it syncs daily |
 
 ## Use the components
 
-The components are plain HTML and CSS, so they work with any framework. Examples to copy are in [docs/components.md](docs/components.md).
+The components are plain HTML and CSS, so they work with any framework. Examples to copy are in [components.md](plugins/naya-design/skills/naya-design/references/components.md).
 
 Load the fonts in every project:
 
@@ -59,7 +90,7 @@ Load the fonts in every project:
 ### In a project with npm
 
 ```
-npm install "git+ssh://git@github.com/mandycheong-naya/naya-design-system.git#v1.2.0"
+npm install "git+ssh://git@github.com/mandycheong-naya/naya-design-system.git#v1.3.0"
 ```
 
 ```js

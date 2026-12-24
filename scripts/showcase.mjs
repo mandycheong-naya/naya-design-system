@@ -61,7 +61,7 @@ export function showcase({ tokens, componentsCss, nayaCss, icons, sprite, versio
   const link = (href) => {
     if (/^https?:|^#/.test(href)) return href;
     const [path] = href.replace(/^(\.\.\/|\.\/)+/, '').split('#');
-    const pages = { 'docs/updates.md': '#updates', 'docs/components.md': '#components', 'docs/showcase.md': '#hosting', 'README.md': '#design-skill', 'CONTRIBUTING.md': '#contribute' };
+    const pages = { 'docs/updates.md': '#updates', 'plugins/naya-design/skills/naya-design/references/components.md': '#components', 'docs/showcase.md': '#hosting', 'README.md': '#design-skill', 'CONTRIBUTING.md': '#contribute' };
     return pages[path] ?? `${REPO}/blob/main/${path}`;
   };
   const md = (text) => `<div class="prose">${markdown(text, link)}</div>`;
@@ -175,8 +175,8 @@ export function showcase({ tokens, componentsCss, nayaCss, icons, sprite, versio
     <div class="shots">${shots.map((s) => `<button class="shot" data-country="${s.country}" data-src="screens/${s.file}" data-title="${s.country}, ${esc(s.name)}"><span class="shot__image"><img src="screens/${s.file}" alt="${s.country} ${esc(s.name)} screen" loading="lazy"></span><b>${esc(s.name)}</b><span class="naya-pill naya-pill--info">${s.country}</span><small>${esc(s.caption)}</small></button>`).join('')}</div>`, shots.map((s) => `${s.country} ${s.name}`).join(' ') + ' indonesia philippines');
 
   // Use it
-  page('Use it', 'Install the skill', 'design-skill', 'graduation-cap', 'The Design Skill teaches Claude the NAYA look, so anyone can design or build a screen that fits.',
-    `${md(section(docs.readme, 'Use the Design Skill').replace(/^### /gm, '## '))}<h2>What Claude follows</h2>${md(section(docs.skill, 'Steps'))}<h2>Checklist for every screen</h2>${md(section(docs.skill, 'Checklist'))}`, 'claude plugin marketplace install skill');
+  page('Use it', 'Install the skill', 'design-skill', 'graduation-cap', 'The Design Skill teaches Claude and Codex the NAYA look, so anyone can design or build a screen that fits.',
+    `${md(section(docs.readme, 'Use the Design Skill').replace(/^### /gm, '## '))}<h2>What the skill tells them to do</h2>${md(section(docs.skill, 'Steps'))}<h2>Checklist for every screen</h2>${md(section(docs.skill, 'Checklist'))}`, 'claude codex chatgpt openai plugin marketplace install skill');
   page('Use it', 'Use in code', 'use-in-code', 'file-text', '', md(section(docs.readme, 'Use the components').replace(/^### /gm, '## ')), 'npm react tailwind shadcn html css developer');
   page('Use it', 'Get updates', 'updates', 'refresh-cw', '', md(docs.updates.replace(/^# .+$/m, '')), 'marketplace sync automatic');
   page('Use it', 'Improve it', 'contribute', 'plus', '', md(docs.contributing.replace(/^# .+$/m, '')), 'contribute change version');
@@ -194,7 +194,7 @@ export function showcase({ tokens, componentsCss, nayaCss, icons, sprite, versio
     <div class="body"><div class="facts">${[[components.length, 'components', 'components'], [Object.keys(tokens.color).length, 'colours', 'colours'], [icons.length, 'icons', 'icons'], [patterns.length, 'mobile patterns', 'patterns'], [shots.length, 'app screens', 'screens']].map(([n, t, h]) => `<a href="#${h}"><b>${n}</b>${t}</a>`).join('')}</div>
     <h2>Where to start</h2><div class="grid starts">${[
       ['camera', 'See how the apps look', 'Real IND and PH screens, side by side.', 'screens'],
-      ['graduation-cap', 'Design with Claude', 'Install the skill once and ask for a NAYA screen.', 'design-skill'],
+      ['graduation-cap', 'Design with Claude or Codex', 'Install the skill once and ask for a NAYA screen.', 'design-skill'],
       ['sliders-horizontal', 'Try a component', 'Change its settings and copy the code.', 'playground'],
       ['file-text', 'Build with it', 'Add the tokens and components to an app.', 'use-in-code'],
     ].map(([g, t, d, h]) => `<a class="naya-card naya-card--roomy start" href="#${h}"><span class="naya-tile">${icon(g)}</span><b class="naya-card__title">${t}</b><p class="naya-card__text">${d}</p></a>`).join('')}</div>

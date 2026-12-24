@@ -8,7 +8,7 @@ const git = (...a) => execFileSync('git', a, { encoding: 'utf8' });
 const changed = git('diff', '--name-only', `${base}...HEAD`, '--', 'plugins', 'dist', 'brand').trim();
 const at = (ref) => JSON.parse(git('show', `${ref}:package.json`)).version;
 if (changed && at(base) === at('HEAD')) {
-  console.error(`These released files changed but the version is still ${at(base)}:\n${changed}\nRaise "version" in package.json and plugin.json.`);
+  console.error(`These released files changed but the version is still ${at(base)}:\n${changed}\nRaise "version" in package.json and run "npm run build".`);
   process.exit(1);
 }
 console.log('Version check passed.');

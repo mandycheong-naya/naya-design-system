@@ -9,8 +9,8 @@ The showcase is made from this repository each time it is built. Tokens, compone
 | You change | The website shows |
 |---|---|
 | `tokens/tokens.json` | New colours, type, spacing, corners and shadows, and every component that uses them |
-| `docs/components.md` | A page for each `##` heading, with a live preview and code for each example |
-| `docs/patterns.md` | The mobile layout patterns |
+| `references/components.md` in the skill | A page for each `##` heading, with a live preview and code for each example |
+| `references/patterns.md` in the skill | The mobile layout patterns |
 | `icons/` | The icon list |
 | `references/screens/` in the skill | The app screens. Name a file `ind-` or `ph-`, then what it shows |
 | `CHANGELOG.md` and the version number | Version information |
