@@ -14,16 +14,16 @@ One install covers Claude on the web, desktop and phone, and Claude Code when yo
 mandycheong-naya/naya-design-system
 ```
 
-4. Find **naya-design** and select **Add**.
+4. Find **naya-design** in the list and select **Add**. The skill isn't installed until you do this.
 5. Open the marketplace you added and turn on **Sync automatically**.
 
-Then start a new chat. If Claude Code is open, close it and open it again.
+Then start a new chat and type `/naya`. If **naya-design** shows in the list, you're ready. If Claude Code is open, close it and open it again.
 
-On Claude Team, you may not see **Add marketplace**. Ask the person who manages your Claude Team to turn on **User-created skills**, or to [install it for everyone](maintenance-guide.md#install-it-for-a-whole-company).
+On Claude Team, you may not see **Add marketplace**. If so, ask the person who manages your Claude Team to turn on **User-created skills**.
 
 ## Codex
 
-In the ChatGPT desktop app:
+In the ChatGPT desktop app (we haven't tried these buttons ourselves yet, so names may differ a little):
 
 1. Open **Plugins** in the Codex sidebar.
 2. Select the arrow at the top, next to **Create** or **+**, then **Add marketplace**.
@@ -33,7 +33,7 @@ In the ChatGPT desktop app:
 mandycheong-naya/naya-design-system
 ```
 
-4. Find **NAYA Design** and add it.
+4. Find **NAYA Design** in the list and add it. The skill isn't installed until you do this.
 5. Close the app and open it again.
 
 ## Ask for a screen
@@ -66,6 +66,7 @@ After an update, start a new chat. The newest version and what changed are in th
 
 | You see | Do this |
 |---|---|
+| **naya-design** doesn't show when you type `/naya` | Go back to step 4 and select **Add** on **naya-design** itself. Also check that you are signed in to the right Claude account |
 | The marketplace can't be found | Check that you pasted the whole name, with no spaces |
 | Claude asks you to connect GitHub | The repository has been made private. Ask its owner for access |
 | The screen doesn't look like NAYA | Start a new chat and name the skill in your first message |

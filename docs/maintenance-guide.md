@@ -47,10 +47,24 @@ This is optional. It saves each person the Quick Start steps.
 
 | You have | One admin does this once | Updates |
 |---|---|---|
-| Claude Team or Enterprise | [Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills?tab=inventory) > **Add** > **Sync from GitHub**. Choose this repository, keep **Sync automatically** on, and set **Default access** to **Installed by default** | After each change on `main` |
+| Claude Team or Enterprise | [Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills?tab=inventory) > **Add** > **Sync from GitHub**. Choose this repository, keep **Sync automatically** on, and set **Default access** to **Installed by default**. This needs a private repository, so it isn't possible while this one is public | After each change on `main` |
 | A ChatGPT workspace | **Admin** > **Plugins** > **Add** > **Import marketplace**, and enter this repository's address | Daily, or at once with **Sync now** |
 
+## What has been tested
+
+| Install | Result on 24 December 2026 |
+|---|---|
+| Plugins page in Claude, personal account | Installs. The automatic update has not been seen yet |
+| Terminal commands in Claude Code, install and update | Work |
+| Terminal commands in Codex, install and update | Work |
+| Plugins page in the ChatGPT desktop app | The service behind it works. The buttons have not been tried yet |
+| Claude Code receiving the install from the Claude account | Described by Anthropic, not tried yet |
+| Claude Team, by a member or an admin | Described by Anthropic, not tried yet |
+| ChatGPT workspace import | Described by OpenAI, not tried yet |
+
 ## Public or private repository
+
+This repository is public, so that people can install the skill without a GitHub account.
 
 | | Public | Private |
 |---|---|---|
