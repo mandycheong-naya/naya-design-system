@@ -294,7 +294,7 @@ The same shield again, large and faded behind the text.
 
 ```html
 <section class="naya-card naya-card--feature naya-card__row" style="overflow:hidden">
-  <svg class="naya-icon" aria-hidden="true" style="position:absolute;right:18px;top:-4px;width:92px;height:92px;opacity:.16;color:var(--naya-color-primary)"><use href="icons.svg#shield-check"/></svg>
+  <svg class="naya-icon" aria-hidden="true" style="position:absolute;right:16px;top:6px;width:64px;height:64px;opacity:.16;color:var(--naya-color-primary)"><use href="icons.svg#shield-check"/></svg>
   <span class="naya-tile naya-tile--solid"><svg class="naya-icon" aria-hidden="true"><use href="icons.svg#shield-check"/></svg></span>
   <div class="naya-card__main"><h3 class="naya-card__title">You are covered</h3><p class="naya-card__text">Until 4 January 2029</p></div>
 </section>
