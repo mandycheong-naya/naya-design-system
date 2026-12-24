@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+- The PH Worker App prototype now uses the same font and colours as 1.4.0, so the list of differences names only IND.
+
 ## 1.4.0
 
 - Inter is now the only font. DM Sans is gone from large amounts and numbers, so pages no longer need to load it. The token `font-display` still works and now gives Inter.
